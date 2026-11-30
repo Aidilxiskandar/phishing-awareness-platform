@@ -221,3 +221,18 @@ def test_rejected_report_page_does_not_auto_submit_again(client, anon, session_f
     assert r.status_code == 202
     assert "report-form\").submit()" not in r.text            # rejection page doesn't
     assert "Yes, report it" in r.text                          # a person can still press it
+
+
+def test_campaign_report_shows_plain_verdict_not_enum_name(client, anon, session_factory):
+    # Guard: the verdict is shown as text and used as a CSS class, so it must be the plain value.
+    cid, toks = _setup(session_factory, n=1)
+    anon.get(f"/t/click/{toks[0]}", headers={"user-agent": "curl/8.4.0"})  # scanner verdict
+    body = client.get(f"/reports/campaigns/{cid}").text
+    assert "Verdict." not in body
+    assert '<span class="verdict scanner">scanner</span>' in body
+
+
+def test_enums_render_as_their_value():
+    from app.models import CampaignStatus
+    assert str(Verdict.HUMAN) == "human" and f"{EventType.CLICK}" == "click"
+    assert str(CampaignStatus.SENT) == "sent"

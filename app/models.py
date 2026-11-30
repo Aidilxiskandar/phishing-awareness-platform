@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, datetime
-from enum import Enum
+from enum import StrEnum
 
 from sqlmodel import Field, SQLModel
 
@@ -29,20 +29,20 @@ def utcnow() -> datetime:
     return datetime.now(UTC)
 
 
-class EventType(str, Enum):  # noqa: UP042 - StrEnum changes str() output used in templates
+class EventType(StrEnum):
     OPEN = "open"          # tracking pixel loaded
     CLICK = "click"        # tracked link followed
     CONFIRM = "confirm"    # landing page ran JS -> a real, interactive browser
     REPORT = "report"      # recipient reported the email as phishing (good!)
 
 
-class Verdict(str, Enum):  # noqa: UP042 - StrEnum changes str() output used in templates
+class Verdict(StrEnum):
     HUMAN = "human"        # confident a real person did this
     SCANNER = "scanner"    # confident an automated scanner/proxy did this
     UNKNOWN = "unknown"    # not enough signal yet (e.g. click before JS confirm)
 
 
-class CampaignStatus(str, Enum):  # noqa: UP042 - StrEnum changes str() output used in templates
+class CampaignStatus(StrEnum):
     DRAFT = "draft"
     SENDING = "sending"
     SENT = "sent"
