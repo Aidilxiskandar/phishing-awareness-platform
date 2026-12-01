@@ -23,6 +23,14 @@ semantic.
 - On phones, wide tables scroll inside their card instead of widening the whole
   page, and a screen-reader-only label no longer pushes tables past the screen.
 - The "reported" thank-you message used light green text that failed contrast.
+- The ink sidebar column now runs the full page height on desktop (it is still
+  sticky); before, full-page captures showed it ending after one screen.
+- KPI card footers ("+3 pts vs previous") wrap instead of spilling out of
+  narrow cards.
+
+### Docs
+- README screenshots and the 30-second demo (`docs/demo.gif`, `docs/demo.mp4`)
+  re-recorded in the red theme from freshly simulated, fictional demo data.
 
 ## [3.0.0] — 2026-11-25
 Production-readiness release. Breaking for operators: logout is now `POST`, the

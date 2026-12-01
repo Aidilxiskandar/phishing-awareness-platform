@@ -211,7 +211,7 @@
   .kpi .kpi-label{font-size:13px; color:var(--muted);}
   .kpi .kpi-val{font-family:var(--mono); font-size:32px; line-height:36px; font-weight:500;
     font-variant-numeric:tabular-nums;}
-  .kpi .kpi-foot{display:flex; align-items:center; gap:8px; min-height:16px;}
+  .kpi .kpi-foot{display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; min-height:16px;}
   .kpi .kpi-note{font-size:12px; line-height:16px; color:var(--faint);}
   .delta{white-space:nowrap; display:inline-flex; align-items:center; gap:2px; font-size:12px; line-height:16px;
     font-weight:500; padding:0 6px; border-radius:4px; font-variant-numeric:tabular-nums;}
@@ -385,6 +385,9 @@
   .pill.accent{background:var(--accent-tint); color:var(--accent-deep);}
   @media (min-width:861px){.chart-row.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);} .chart-row.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
   .chart-row .card{min-width:0;}
+  /* The sticky sidebar is one viewport tall; paint its column ink all the way down
+     so it also reads as full height in full-page captures (screen only, not print). */
+  @media screen and (min-width:861px){.app:not(.staff){background:linear-gradient(90deg,var(--ink) 0 240px,transparent 240px);}}
   .table-wrap > table{min-width:1000px;}
   code{font-family:var(--mono);}
   .skip-link{background:var(--accent); color:var(--on-ink);}
