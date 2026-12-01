@@ -2,9 +2,26 @@
 
 
 def test_anonymous_admin_page_redirects_to_login(anon):
-    r = anon.get("/", follow_redirects=False)
+    r = anon.get("/phishing", follow_redirects=False)
     assert r.status_code == 303
-    assert r.headers["location"].startswith("/login")
+    assert r.headers["location"] == "/login?next=%2Fphishing"
+
+
+def test_anonymous_root_shows_public_homepage(anon):
+    r = anon.get("/", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/home"
+    page = anon.get("/home")
+    assert page.status_code == 200
+    assert "How to use it" in page.text and "An honest note" in page.text
+    assert 'href="/login"' in page.text  # "Open the platform" goes to sign-in
+    assert "Content-Security-Policy" in page.headers
+
+
+def test_homepage_links_signed_in_admin_to_dashboard(client):
+    page = client.get("/home")
+    assert page.status_code == 200
+    assert 'class="pill-link" href="/"' in page.text
+    assert client.get("/").status_code == 200  # dashboard unchanged
 
 
 def test_anonymous_csv_export_is_protected(anon):
@@ -32,7 +49,7 @@ def test_login_then_access_dashboard(client):
 def test_logout_clears_session(client):
     r = client.post("/logout", follow_redirects=False)
     assert r.status_code == 303
-    assert client.get("/", follow_redirects=False).status_code == 303
+    assert client.get("/phishing", follow_redirects=False).status_code == 303
 
 
 def test_health_is_public(anon):

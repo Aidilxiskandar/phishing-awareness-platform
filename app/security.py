@@ -41,7 +41,7 @@ from app.config import settings
 
 # Paths reachable without an admin session. Everything else is protected.
 PUBLIC_PREFIXES = ("/t/", "/static/", "/favicon")
-PUBLIC_EXACT = {"/health", "/login", "/logout"}
+PUBLIC_EXACT = {"/health", "/login", "/logout", "/home"}
 
 STATE_CHANGING = {"POST", "PUT", "PATCH", "DELETE"}
 
@@ -299,6 +299,18 @@ def safe_next(target: str | None) -> str:
     if urlparse(target).netloc:
         return "/"
     return target
+
+
+HOME_PATH = "/home"
+
+
+def anonymous_redirect_url(path: str) -> str:
+    """Where an anonymous GET of a protected page goes.
+
+    The bare root shows visitors the public homepage first (what PhishGuard is,
+    how to use it); every other page keeps its deep link via the login form.
+    """
+    return HOME_PATH if path == "/" else login_redirect_url(path)
 
 
 def login_redirect_url(path: str) -> str:

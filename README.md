@@ -24,8 +24,8 @@ and nobody can prove which clicks were people. A typical outcome: a vendor repor
 programme loses credibility.
 
 PhishGuard logs the raw evidence of every interaction (IP, User-Agent, headers,
-timing) and classifies it. In the demo drill below, **53 human clicks were
-separated from 137 scanner fetches**, and every verdict has a reason an auditor
+timing) and classifies it. In the demo drill below, **62 human clicks were
+separated from 143 scanner fetches**, and every verdict has a reason an auditor
 can read.
 
 ![Executive report: human vs scanner clicks with evidence](docs/screenshots/executive-report.png)
