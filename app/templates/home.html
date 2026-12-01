@@ -1,0 +1,128 @@
+{% set app_url = "/" if authed else "/login" -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PhishGuard: self-hosted phishing simulation and security-awareness training that tells real human clicks apart from email-scanner clicks.">
+  <title>PhishGuard · Phishing awareness</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/home.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/home">
+      <img class="brand-mark" src="/static/logo.svg" alt="" width="40" height="40">
+      <span>PhishGuard<small>Phishing awareness</small></span>
+    </a>
+    <a class="pill-link" href="{{ app_url }}">Open the platform</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="eyebrow">Phishing drills &amp; awareness training</p>
+        <h1 id="hero-title">Find out who would really click, before an attacker does</h1>
+        <p class="lead">PhishGuard sends safe, pretend phishing emails to staff who have agreed to take part. It then shows who clicked, who reported it and who needs a short lesson. It also tells real people apart from the email-security robots that open every link, so your numbers are honest.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="{{ app_url }}">Explore the platform</a>
+          <a class="btn" href="#how">How it works</a>
+        </div>
+        <p class="privacy">Self-hosted. Staff details and results stay on your own server.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="/static/logo.svg" alt="" width="220" height="220">
+      </div>
+    </section>
+
+    <section id="what" class="block" aria-labelledby="what-title">
+      <h2 id="what-title">What it is</h2>
+      <p class="intro">Most cyber attacks start with an email that tricks someone into clicking a link or typing a password. Training slides alone don't show whether people would actually fall for it. A phishing drill does: you send a realistic but harmless email and see what happens. The catch is that email-security systems open every link automatically, so many tools count those robot clicks as people and the results can't be trusted. PhishGuard keeps the evidence for every click and labels it <strong>human</strong> or <strong>scanner</strong>, with the reason.</p>
+      <div class="cards three">
+        <article class="card">
+          <h3>Who it's for</h3>
+          <p>IT and security leads, HR and managers in small and mid-sized organisations who run awareness training and need results they can show to management or auditors.</p>
+        </article>
+        <article class="card">
+          <h3>What it covers</h3>
+          <p>Drill emails from ready-made templates (invoice, password expiry, parcel, payroll and more), staff groups, who opened, clicked or reported, short video lessons with quizzes, and a risk score for each person.</p>
+        </article>
+        <article class="card">
+          <h3>What you get</h3>
+          <p>Honest click numbers (people vs scanners), a report rate, a one-page executive report you can save as a PDF, and a list of who needs follow-up training.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="block" aria-labelledby="how-title">
+      <h2 id="how-title">How to use it</h2>
+      <p class="intro">A first drill takes about half an hour to set up. With no email server connected, PhishGuard runs in safe dry-run mode and nothing is actually sent.</p>
+      <ol class="steps">
+        <li class="card step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Add your staff</h3>
+            <p>Add people one by one (or generate fictional sample staff to try it out), and put them in groups such as Finance or Sales. Only people marked as having agreed to take part can be sent a drill.</p>
+            <a class="step-link" href="/users">Go to Users →</a>
+          </div>
+        </li>
+        <li class="card step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Create a drill</h3>
+            <p>Pick a template, choose who receives it and preview the exact email each person will get, including the warning signs you want them to spot.</p>
+            <a class="step-link" href="/phishing">Go to Phishing →</a>
+          </div>
+        </li>
+        <li class="card step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Send it and watch</h3>
+            <p>Send the drill. As people open, click or report it, the results fill in, and each click is labelled human or scanner with the evidence behind it.</p>
+            <a class="step-link" href="{{ app_url }}">Go to the dashboard →</a>
+          </div>
+        </li>
+        <li class="card step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <h3>Teach and report</h3>
+            <p>Anyone who clicks sees a short lesson and quiz straight away. Reports show the trend over time, the people most at risk and a printable summary for management.</p>
+            <a class="step-link" href="/reports">Go to Reports →</a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="goal" class="block" aria-labelledby="goal-title">
+      <h2 id="goal-title">The goal</h2>
+      <div class="goal">
+        <div class="card">
+          <h3>By the end, you will know</h3>
+          <ul class="ticks">
+            <li>how many of your staff would really click a phishing link, without scanner noise</li>
+            <li>who spots and reports suspicious email, and how quickly</li>
+            <li>which teams and people need more training, and whether training is working over time</li>
+            <li>what to tell management, backed by evidence for every number</li>
+          </ul>
+        </div>
+        <aside class="card notice" aria-labelledby="note-title">
+          <h3 id="note-title">An honest note</h3>
+          <p>PhishGuard is a portfolio and educational project. Use it <strong>only for authorised awareness training</strong>: with written permission from the organisation, and only on staff who have agreed to take part. The app refuses to send a drill to anyone not marked as consenting.</p>
+          <p>The organisations and people in the demo data are fictional. Drill pages never ask for or collect real passwords or credentials; a click only records that the link was opened.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta card" aria-labelledby="cta-title">
+      <h2 id="cta-title">Ready to run your first drill?</h2>
+      <p>Self-hosted, open source, and in safe dry-run mode until you connect an email server.</p>
+      <a class="btn primary big" href="{{ app_url }}">Explore the platform</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Authorised use only. Demo data is fictional. <a href="https://github.com/Aidilxiskandar/phishing-awareness-platform">Source on GitHub</a> (MIT)</p>
+  </footer>
+</body>
+</html>

@@ -65,6 +65,14 @@ def login(request: Request, username: str = Form(...), password: str = Form(...)
     return RedirectResponse(security.safe_next(next), status_code=303)
 
 
+@router.get("/home", response_class=HTMLResponse)
+def home(request: Request):
+    """Public homepage shown before the app: what it is, how to use it, the goal."""
+    return templates.TemplateResponse(request, "home.html", {
+        "authed": security.is_authenticated(request),
+    })
+
+
 @router.post("/logout")
 def logout(request: Request):
     if security.is_authenticated(request):

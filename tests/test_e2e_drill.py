@@ -47,7 +47,7 @@ def _csv_rows(client) -> list[dict]:
 def test_full_drill_dry_run(capsys, session_factory):
     with TestClient(app) as web:
         # --- 1. Login ------------------------------------------------------
-        r = web.get("/", follow_redirects=False)
+        r = web.get("/phishing", follow_redirects=False)
         assert r.status_code == 303 and r.headers["location"].startswith("/login")
         r = web.post("/login", data={"username": "admin", "password": "wrong", "next": "/"})
         assert r.status_code == 403  # no CSRF token: the form was never loaded

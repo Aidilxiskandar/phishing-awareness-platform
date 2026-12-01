@@ -1,10 +1,14 @@
 /* Standalone pages (sign-in, and the recipient-facing landing / reported /
-   report-confirm pages) in the shared "Trust navy" sticker style. */
+   report-confirm pages) in the shared sticker style, RED "Attack" palette.
+   Theme tokens match app/templates/base.html; change only these to re-theme. */
 @font-face{font-family:"Sigmar One";src:url(/static/fonts/sigmar-one-400.woff2) format("woff2");font-weight:400;font-display:swap;}
 @font-face{font-family:"Space Mono";src:url(/static/fonts/space-mono-400.woff2) format("woff2");font-weight:400;font-display:swap;}
 @font-face{font-family:"Space Mono";src:url(/static/fonts/space-mono-700.woff2) format("woff2");font-weight:700;font-display:swap;}
-:root{color-scheme:light;--navy:#14213D;--bg:#F7F8FA;--surface:#FFFFFF;--surface-2:#F1F3F7;--ink:#14213D;--muted:#5A6478;
-  --accent:#2F5BEA;--red-text:#A8370A;--red-soft:#FDE9E1;--warn:#8A5A0B;--warn-soft:#FBF0D9;
+:root{color-scheme:light;
+  --ink:#2B1114;--accent:#C81E1E;--accent-deep:#991B1B;--accent-tint:#FDEBEB;--page:#F7F8FA;--card:#FFFFFF;
+  --ok-fill:#0F8A6A;--ok:#0B6B53;--gap:#A8370A;--gap-soft:#FDE9E1;--warn:#8A5A0B;--warn-soft:#FBF0D9;
+  --on-ink:#FFFFFF;--surface-2:#F5F1F1;--muted:#5F4C4F;
+  --navy:var(--ink);--bg:var(--page);--surface:var(--card);--red-text:var(--gap);--red-soft:var(--gap-soft);
   --outline:3px solid var(--navy);--outline-thin:2px solid var(--navy);--shadow:8px 8px 0 var(--navy);--shadow-sm:3px 3px 0 var(--navy);}
 *{box-sizing:border-box;}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);
@@ -19,23 +23,25 @@ ul{margin:0 0 16px;padding-left:20px;} li{margin:4px 0;}
 .mark{width:56px;height:56px;margin-bottom:18px;display:grid;place-items:center;background:var(--surface-2);border:var(--outline-thin);border-radius:14px;box-shadow:var(--shadow-sm);}
 .mark svg{width:34px;height:34px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
-.logo{width:52px;height:52px;display:grid;place-items:center;padding:3px;background:#fff;border:var(--outline-thin);border-radius:14px;box-shadow:var(--shadow-sm);}
+.logo{width:52px;height:52px;display:grid;place-items:center;padding:3px;background:var(--on-ink);border:var(--outline-thin);border-radius:14px;box-shadow:var(--shadow-sm);}
 .logo img{width:100%;height:100%;display:block;}
 .name{font-family:"Sigmar One","Arial Black",Impact,sans-serif;text-transform:uppercase;font-size:17px;line-height:1.2;}
 .tag{font-size:12px;color:var(--muted);}
 label{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px;}
 input{width:100%;height:40px;background:var(--surface);border:var(--outline-thin);color:var(--ink);padding:0 12px;border-radius:10px;font:inherit;}
 input:focus{outline:none;box-shadow:var(--shadow-sm);}
-button,.cta{display:inline-block;margin-top:20px;padding:9px 20px;background:var(--accent);color:#fff;border:var(--outline-thin);
+button,.cta{display:inline-block;margin-top:20px;padding:9px 20px;background:var(--accent);color:var(--on-ink);border:var(--outline-thin);
   border-radius:999px;box-shadow:var(--shadow-sm);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;
   transition:transform 80ms ease,box-shadow 80ms ease;}
 .card button{width:100%;}
-button:hover,.cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--navy);color:#fff;}
+button:hover,.cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--navy);color:var(--on-ink);background:var(--accent-deep);}
 button:active,.cta:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--navy);}
 button:focus-visible,.cta:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
 .err{background:var(--red-soft);color:var(--red-text);border:var(--outline-thin);padding:8px 12px;border-radius:10px;font-size:13px;margin-bottom:4px;}
 .demo{background:var(--warn-soft);color:var(--ink);border:var(--outline-thin);border-radius:10px;padding:10px 12px;font-size:13px;margin:0 0 16px;}
 .demo code{font-family:inherit;color:var(--warn);font-weight:700;}
 .foot{margin-top:22px;font-size:12px;color:var(--muted);text-align:center;}
-a{color:var(--accent);}
+a{color:var(--accent-deep);}
+.mark svg.accent{stroke:var(--accent);} .mark svg.ok{stroke:var(--ok-fill);}
+.good{color:var(--ok);font-weight:700;} .small{font-size:13px;}
 @media (prefers-reduced-motion:reduce){button,.cta{transition:none;}button:hover,.cta:hover,button:active,.cta:active{transform:none;}}
