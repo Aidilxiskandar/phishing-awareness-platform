@@ -86,7 +86,7 @@ def test_logged_out_cookie_cannot_be_replayed():
         stolen = dict(c.cookies)
         assert c.post("/logout", follow_redirects=False).status_code == 303
     with TestClient(app, cookies=stolen) as replay:
-        r = replay.get("/", follow_redirects=False)
+        r = replay.get("/phishing", follow_redirects=False)
     assert r.status_code == 303 and r.headers["location"].startswith("/login")
 
 

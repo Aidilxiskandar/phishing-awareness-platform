@@ -3,6 +3,35 @@
 All notable changes to PhishGuard are recorded here. Versioning is loosely
 semantic.
 
+## [Unreleased]
+
+### Added
+- **Public homepage** at `/home`, shown to visitors before the app: what
+  PhishGuard is, how to use it (four steps that link into the app), its goal,
+  and an honest note on authorised use. Anonymous visitors to `/` now land
+  there; every other page still redirects to sign-in with its `next` link, and
+  signed-in admins still get the dashboard at `/`. The app footer links back.
+
+### Changed
+- **Red "Attack" theme.** Same sticker style and layout, now in the red colour
+  family used for offensive/simulation projects. All colours are CSS tokens at
+  the top of each stylesheet (`--ink`, `--accent`, `--accent-deep`,
+  `--accent-tint`, `--page`, `--card` plus the shared status colours); no other
+  hard-coded hex in components. Logo and favicon recoloured to match.
+
+### Fixed
+- On phones, wide tables scroll inside their card instead of widening the whole
+  page, and a screen-reader-only label no longer pushes tables past the screen.
+- The "reported" thank-you message used light green text that failed contrast.
+- The ink sidebar column now runs the full page height on desktop (it is still
+  sticky); before, full-page captures showed it ending after one screen.
+- KPI card footers ("+3 pts vs previous") wrap instead of spilling out of
+  narrow cards.
+
+### Docs
+- README screenshots and the 30-second demo (`docs/demo.gif`, `docs/demo.mp4`)
+  re-recorded in the red theme from freshly simulated, fictional demo data.
+
 ## [3.0.0] — 2026-11-25
 Production-readiness release. Breaking for operators: logout is now `POST`, the
 staff training link moved to `/t/training/{token}/{slug}`, and report links

@@ -86,7 +86,7 @@ async def _guard(request: Request, call_next):
     path = request.url.path
     if not security.is_public_path(path) and not security.is_authenticated(request):
         if request.method == "GET":
-            return RedirectResponse(security.login_redirect_url(path), status_code=303)
+            return RedirectResponse(security.anonymous_redirect_url(path), status_code=303)
         return Response("Authentication required", status_code=401)
     # Every state-changing request outside the recipient tracking endpoints
     # (including the login form itself) needs a session-bound CSRF token.

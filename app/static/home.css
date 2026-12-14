@@ -1,0 +1,119 @@
+/* Homepage for PhishGuard. Same sticker style and layout as the SME Security
+   Kit homepage; RED "Attack" palette because PhishGuard is a phishing
+   simulation (red team). Theme tokens match app/templates/base.html: to switch
+   domain, change only the six theme tokens. */
+
+@font-face { font-family: "Sigmar One"; src: url(/static/fonts/sigmar-one-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url(/static/fonts/space-mono-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url(/static/fonts/space-mono-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Domain theme: RED "Attack" */
+  --ink: #2B1114; --accent: #C81E1E; --accent-deep: #991B1B; --accent-tint: #FDEBEB;
+  --page: #F7F8FA; --card: #FFFFFF;
+  /* Shared status colours */
+  --ok-fill: #0F8A6A; --ok: #0B6B53; --warn: #8A5A0B; --warn-soft: #FBF0D9;
+  /* Neutrals */
+  --on-ink: #FFFFFF; --shadow-ink: #000000; --ink-2: #47222A; --side-muted: #C9B1B3;
+  --muted: #5F4C4F; --border-strong: #DCD2D3;
+  --radius: 14px;
+  --font-display: "Sigmar One", "Arial Black", Impact, sans-serif;
+  --font-body: "Space Mono", ui-monospace, Menlo, "Courier New", monospace;
+  --outline: 3px solid var(--ink); --outline-thin: 2px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink); --shadow-sm: 3px 3px 0 var(--ink);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 15px/1.65 var(--font-body); background: var(--page); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: var(--accent-deep); text-decoration-color: var(--accent); text-underline-offset: 2px; }
+a:hover { color: var(--ink); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); }
+h2 { font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem); margin-bottom: 10px; }
+h3 { font-size: 1.05rem; margin-bottom: 8px; }
+p { margin: 0 0 10px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--card); padding: 8px 14px; border: var(--outline-thin); border-radius: 999px; z-index: 10; }
+.skip:focus { top: 12px; }
+
+/* top bar: ink band with the logo sticker */
+.top { background: var(--ink); border-bottom: var(--outline); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px max(16px, calc((100% - 1112px) / 2)); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--on-ink); text-decoration: none; font-family: var(--font-display); font-size: 15px; text-transform: uppercase; line-height: 1.2; }
+.brand:hover { color: var(--on-ink); }
+.brand small { display: block; font-family: var(--font-body); text-transform: none; font-size: 12px; color: var(--side-muted); }
+.brand-mark { width: 46px; height: 46px; flex: 0 0 auto; padding: 3px; background: var(--on-ink); border: 2px solid var(--on-ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--shadow-ink); }
+.pill-link { color: var(--on-ink); text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 5px 14px; border: 2px solid var(--on-ink); border-radius: 999px; white-space: nowrap; }
+.pill-link:hover { color: var(--on-ink); background: var(--ink-2); }
+
+main { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+/* buttons: outlined pills that lift on hover and press flat */
+.btn { display: inline-block; text-decoration: none; color: var(--ink); background: var(--card); border: var(--outline-thin); border-radius: 999px; padding: 9px 20px; font-weight: 700; font-size: 15px; box-shadow: var(--shadow-sm); transition: transform 80ms ease, box-shadow 80ms ease; }
+.btn:hover { color: var(--ink); background: var(--accent-tint); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.btn.primary { background: var(--accent); color: var(--on-ink); }
+.btn.primary:hover { color: var(--on-ink); background: var(--accent-deep); }
+.btn.big { font-size: 17px; padding: 12px 28px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; padding: 56px 0 40px; }
+.eyebrow { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-deep); background: var(--accent-tint); border: var(--outline-thin); border-radius: 999px; padding: 2px 12px; margin-bottom: 16px; }
+.lead { font-size: 16.5px; margin: 16px 0 22px; max-width: 60ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-bottom: 18px; }
+.privacy { color: var(--ok); font-size: 13.5px; font-weight: 700; }
+.privacy::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--ok-fill); border: 2px solid var(--ink); margin-right: 8px; vertical-align: -1px; }
+.hero-art { display: grid; place-items: center; }
+.hero-art img { width: min(240px, 100%); height: auto; padding: 18px; background: var(--card); border: var(--outline); border-radius: 28px; box-shadow: 10px 10px 0 var(--ink); transform: rotate(-3deg); }
+
+/* sections */
+.block { padding: 36px 0 12px; border-top: 2px dashed var(--border-strong); }
+.intro { color: var(--muted); max-width: 72ch; margin-bottom: 22px; }
+.intro strong { color: var(--ink); }
+.card { background: var(--card); border: var(--outline); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.card p:last-child { margin-bottom: 0; }
+.cards { display: grid; gap: 22px; margin-bottom: 24px; }
+.cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* numbered steps */
+.steps { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.step { display: flex; gap: 16px; align-items: flex-start; }
+.step-num { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; font-family: var(--font-display); font-size: 1.4rem; color: var(--on-ink); background: var(--accent); border: var(--outline); border-radius: 50%; box-shadow: var(--shadow-sm); }
+
+.step-link { display: inline-block; margin-top: 10px; font-weight: 700; font-size: 14px; }
+
+/* goal */
+.goal { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; margin-bottom: 24px; align-items: start; }
+.ticks { list-style: none; margin: 0; padding: 0; }
+.ticks li { position: relative; padding: 9px 0 9px 30px; border-bottom: 2px dashed var(--border-strong); }
+.ticks li:last-child { border-bottom: 0; padding-bottom: 0; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 14px; width: 14px; height: 14px; border-radius: 50%; background: var(--ok-fill); border: 2px solid var(--ink); }
+.notice { background: var(--warn-soft); }
+.notice h3 { color: var(--warn); }
+
+/* closing call to action */
+.cta { text-align: center; margin: 24px 0 32px; padding: 36px 20px; background: var(--accent-tint); }
+.cta p { margin: 0 0 22px; }
+
+.foot { max-width: 1160px; margin: 0 auto; padding: 8px 24px 28px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 36px; }
+  .hero-art { display: none; }
+  .cards.three, .steps, .goal { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  main, .foot { padding-left: 16px; padding-right: 16px; }
+  .top { padding: 12px 16px; }
+  .brand small { display: none; }
+  .pill-link { font-size: 12px; padding: 4px 10px; }
+  .hero-actions .btn { flex: 1 1 100%; text-align: center; }
+  .btn.big { width: 100%; }
+  .card { padding: 16px; box-shadow: var(--shadow-sm); }
+  .step-num { width: 40px; height: 40px; font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+  .btn:hover, .btn:active { transform: none; }
+}
