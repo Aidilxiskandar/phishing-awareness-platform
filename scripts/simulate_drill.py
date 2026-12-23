@@ -24,6 +24,7 @@ Only ever point this at a local demo server and database.
 from __future__ import annotations
 
 import argparse
+import os
 import random
 import re
 import sqlite3
@@ -32,6 +33,8 @@ import time
 from collections import Counter
 
 import httpx
+
+PASSWORD_ENV = "PHISHGUARD_DRILL_PASSWORD"
 
 
 def _csrf(html: str) -> str:
@@ -114,7 +117,8 @@ def main() -> int:
     ap.add_argument("--db", default="demo.db", help="SQLite file the demo server uses")
     ap.add_argument("--staff", type=int, default=300)
     ap.add_argument("--user", default="admin")
-    ap.add_argument("--password", default="phishguard-dev")
+    ap.add_argument("--password", default=os.environ.get(PASSWORD_ENV, "phishguard-dev"),
+                    help=f"admin password (prefer the {PASSWORD_ENV} env var: argv is visible in ps)")
     ap.add_argument("--window", type=int, default=15, help="server scanner window (s)")
     ap.add_argument("--seed", type=int, default=None)
     args = ap.parse_args()
@@ -262,7 +266,7 @@ def main() -> int:
     for v, n in verdicts:
         print(f"    {v:<10} {n}")
 
-    print(f"\nOpen {args.base}/campaigns/{cid}  (login {args.user} / {args.password})")
+    print(f"\nOpen {args.base}/campaigns/{cid}  (log in as {args.user} with your admin password)")
     return 0
 
 

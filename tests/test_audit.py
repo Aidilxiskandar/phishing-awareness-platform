@@ -42,3 +42,12 @@ def test_invalid_email_rejected(client, session_factory):
     with session_factory() as s:
         users = s.exec(select(User)).all()
     assert all(u.email != "not-an-email" for u in users)
+
+
+def test_overlong_email_rejected(client, session_factory):
+    overlong = "a" * 250 + "@b.co"  # 255 chars, over the RFC 5321 limit
+    resp = client.post("/users", data={"email": overlong, "name": "X", "consented": "on"},
+                       follow_redirects=False)
+    assert "invalid_email" in resp.headers.get("location", "")
+    with session_factory() as s:
+        assert all(u.email != overlong for u in s.exec(select(User)).all())

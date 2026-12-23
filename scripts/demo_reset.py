@@ -58,9 +58,11 @@ def wipe() -> None:
 def run_drill(seed: int, staff: int) -> None:
     cmd = [sys.executable, str(HERE / "simulate_drill.py"), "--base", BASE, "--db", _db_path(),
            "--seed", str(seed), "--staff", str(staff),
-           "--user", settings.admin_username, "--password", settings.effective_admin_password,
+           "--user", settings.admin_username,
            "--window", str(settings.scanner_time_window_seconds)]
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+    # Password goes through the environment, not argv (argv is visible to other users via ps).
+    env = {**os.environ, "PHISHGUARD_DRILL_PASSWORD": settings.effective_admin_password}
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, env=env)
 
 
 def stage(db: str) -> None:

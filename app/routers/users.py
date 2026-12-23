@@ -26,7 +26,9 @@ router = APIRouter()
 
 
 # Pragmatic email check (not full RFC 5322): one @, a dotted domain, no spaces.
-_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+# Labels after "@" cannot contain dots, so each dot has one place to match (linear time).
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$")
+MAX_EMAIL_LENGTH = 254  # RFC 5321; also bounds regex work on hostile input
 
 
 def _get_or_create_group(session, name: str, description: str = "") -> StaffGroup:
@@ -88,7 +90,7 @@ def users_page(request: Request, group: int | None = None, notice: str = "",
 def add_user(request: Request, email: str = Form(...), name: str = Form(""),
              department: str = Form(""), consented: str = Form("off")):
     email = email.strip()
-    if not _EMAIL_RE.match(email):
+    if len(email) > MAX_EMAIL_LENGTH or not _EMAIL_RE.match(email):
         return RedirectResponse("/users?error=invalid_email", status_code=303)
     with get_session() as session:
         exists = session.exec(select(User).where(User.email == email)).first()
