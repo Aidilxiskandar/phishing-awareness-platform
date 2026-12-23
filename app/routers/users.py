@@ -26,7 +26,8 @@ router = APIRouter()
 
 
 # Pragmatic email check (not full RFC 5322): one @, a dotted domain, no spaces.
-_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+# Labels after "@" cannot contain dots, so each dot has one place to match (linear time).
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$")
 MAX_EMAIL_LENGTH = 254  # RFC 5321; also bounds regex work on hostile input
 
 
